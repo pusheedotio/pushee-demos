@@ -16,10 +16,10 @@ clone() { # name tag
   echo "pushee-$1 @ $2"
 }
 
-clone react-native v1.2.0
-clone capacitor v1.4.0
-clone android v1.2.0
-clone dotnet v2.0.0
+clone react-native v1.2.1
+clone capacitor v1.5.0
+clone android v1.2.1
+clone dotnet v2.0.1
 
 for p in react-native capacitor; do
   (cd ".sdks/pushee-$p" && npm ci --silent && npm run build --silent)

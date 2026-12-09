@@ -31,7 +31,7 @@
     lastError: 'none',
     lastPayload: null,
     lastOrderId: null,
-    // The Cordova SDK has no Message Center API (v1.1.1), so the Inbox tab keeps the pushes this
+    // The Cordova SDK has no Message Center API (v1.2.1), so the Inbox tab keeps the pushes this
     // device received or opened, locally.
     inbox: readInbox(),
   };
@@ -113,7 +113,7 @@
     } else {
       state.inbox.unshift({
         id: id,
-        title: notification.title || '(no title)',
+        title: notification.title || 'Push (opened from the background, Android does not pass its title)',
         body: notification.body || '',
         link: linkOf(notification),
         read: !!opened,
@@ -412,7 +412,7 @@
   function renderInbox() {
     var html =
       '<h1>Inbox</h1>' +
-      '<p class="muted">cordova-plugin-pushee 1.1.1 has no Message Center (inbox) API. This list keeps the pushes this device received or opened, on the device only.</p>';
+      '<p class="muted">cordova-plugin-pushee 1.2.1 has no Message Center (inbox) API. This list keeps the pushes this device received or opened, on the device only.</p>';
     if (state.inbox.length === 0) {
       html += '<p class="muted">No messages yet.</p>';
     } else {

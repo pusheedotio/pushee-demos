@@ -15,9 +15,9 @@ TypeScript, bundled with Vite, no UI framework.
 | Status | `getSubscriberId()`, permission, consent, last SDK error, last notification payload |
 | Deep links | `addNotificationOpenedListener()` routes `notification.launchUrl` (`brewly://products/<id>`, `brewly://orders/latest`); in-app `deep_link` buttons are routed from the click listener |
 
-The SDK has no getter for the push token, the permission or the consent state, so the Status
-screen shows the result of the last `requestPermission()` / `setConsentGiven()` call and treats a
-subscriber id as "token reached Pushee". The SDK runs in consent mode (`consentRequired: true`):
+The SDK has no getter for the push token or the permission, so the Status screen shows the result
+of the last `requestPermission()` call and treats a subscriber id as "token reached Pushee". The
+consent toggle reads `isConsentGiven()` after `init()`, so it shows the saved answer after a restart. The SDK runs in consent mode (`consentRequired: true`):
 nothing is sent until the consent toggle is on.
 
 ## Prerequisites
