@@ -23,7 +23,7 @@ No frontend build: the Vite / npm scaffolding of the template is removed.
 
 ## Configure
 
-In `.env`:
+In `.env`, or as environment variables (they win over `.env`, also for `brewly:webhooks`):
 
 | Variable | Used by |
 | --- | --- |
@@ -49,7 +49,7 @@ php artisan brewly:cleanup
 
 | Command / piece | What it uses |
 | --- | --- |
-| `brewly:seed` | Upserts the local users (`DatabaseSeeder`), then per user `Pushee::users()->updateAliases` (alias `brewly_email`), `Pushee::emailContacts()->create` (upserts by address, tags as fields) and `subscribers()->lookup` + `updateTags` for the user's devices; `segments()->create` and `templates()->create` for the names that do not exist yet |
+| `brewly:seed` | Upserts the local users (`DatabaseSeeder`), then per user `Pushee::users()->updateAliases` (alias `email`), `Pushee::emailContacts()->create` (upserts by address, tags as fields) and `subscribers()->lookup` + `updateTags` for the user's devices; `segments()->create` and `templates()->create` for the names that do not exist yet |
 | `brewly:send-user` | `$user->notify(new OrderReady(...))`: `app/Notifications/OrderReady.php` builds a `PusheeMessage`, `User::routeNotificationForPushee()` routes it to the external id, the package derives the idempotency key |
 | `brewly:send-segment` | `Pushee::send(PusheeMessage::create(...)->toSegment($id))` with the campaign whose `segment` matches |
 | `brewly:send-template` | `PusheeMessage::create($title)->template($id)` with the product's title and link, to the 5 dummy users |
@@ -59,7 +59,7 @@ php artisan brewly:cleanup
 | `brewly:identity-hash` | `Pushee::identityHash()` (no API call) |
 | `POST /webhook` | The package's route (`PUSHEE_WEBHOOK_PATH`): verifies `Pushee-Signature` (400 otherwise), skips event ids seen in the last 2 days, dispatches `PusheeWebhookReceived`. `app/Listeners/LogPusheeWebhook.php` logs each event to `storage/logs/laravel.log` |
 | `POST /identity-hash` | `routes/api.php`: `{"external_id": "user_1001"}` answers `{"hash": "..."}` |
-| `brewly:cleanup` | Deletes the seeded templates, segments and email contacts, removes the alias and the seeded device tags. Devices stay: they belong to the apps |
+| `brewly:cleanup` | Deletes the seeded templates, segments and email contacts, removes the alias. Devices and their tags stay: they belong to the apps |
 
 Watch the webhook log with `tail -f storage/logs/laravel.log` (or `php artisan pail`). Point a
 Pushee webhook endpoint at `https://<your tunnel>/webhook` (for example `cloudflared` or `ngrok` to

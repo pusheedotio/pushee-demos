@@ -33,8 +33,6 @@ class BrewlyCleanup extends BrewlyCommand
         }
 
         $users = User::all();
-        $lookup = Pushee::subscribers()->lookup($users->pluck('external_id')->all());
-        $devices = collect($lookup['data'] ?? [])->pluck('subscribers', 'external_id');
 
         foreach ($users as $user) {
             foreach (Pushee::emailContacts()->list(['email' => $user->email]) as $contact) {
@@ -42,17 +40,13 @@ class BrewlyCleanup extends BrewlyCommand
             }
 
             try {
-                Pushee::users()->updateAliases($user->external_id, ['brewly_email' => null]);
+                Pushee::users()->updateAliases($user->external_id, ['email' => null]);
             } catch (NotFoundException) {
                 // never seeded
             }
 
-            // The devices stay (they belong to the apps); only the seeded tags are removed.
-            foreach ($devices[$user->external_id] ?? [] as $device) {
-                Pushee::subscribers()->updateTags($device['id'], array_fill_keys(array_keys($user->tags), null));
-            }
-
-            $this->line("user      {$user->external_id}: email contact, alias and seeded tags removed");
+            // Devices and their tags stay: they belong to the apps (a signed-in demo app sets the same tags).
+            $this->line("user      {$user->external_id}: email contact and alias removed");
         }
     }
 }

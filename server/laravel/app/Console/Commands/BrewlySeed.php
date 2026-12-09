@@ -26,7 +26,7 @@ class BrewlySeed extends BrewlyCommand
         $devices = collect($lookup['data'] ?? [])->pluck('subscribers', 'external_id');
 
         foreach ($users as $user) {
-            Pushee::users()->updateAliases($user->external_id, ['brewly_email' => $user->email]);
+            Pushee::users()->updateAliases($user->external_id, ['email' => $user->email]);
 
             Pushee::emailContacts()->create([
                 'email' => $user->email,

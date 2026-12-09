@@ -75,7 +75,7 @@ function seed(): void
     foreach ($data['users'] as $user) {
         $id = $user['external_id'];
 
-        $pushee->users->updateAliases($id, ['brewly_email' => $user['email']]);
+        $pushee->users->updateAliases($id, ['email' => $user['email']]);
 
         $pushee->emailContacts->create([
             'email' => $user['email'],
@@ -280,9 +280,6 @@ function cleanup(): void
         }
     }
 
-    $lookup = $pushee->subscribers->lookup(array_column($data['users'], 'external_id'));
-    $devices = array_column($lookup['data'] ?? [], 'subscribers', 'external_id');
-
     foreach ($data['users'] as $user) {
         $id = $user['external_id'];
 
@@ -291,17 +288,13 @@ function cleanup(): void
         }
 
         try {
-            $pushee->users->updateAliases($id, ['brewly_email' => null]);
+            $pushee->users->updateAliases($id, ['email' => null]);
         } catch (\Pushee\Exceptions\NotFoundException) {
             // never seeded
         }
 
-        // The devices stay (they belong to the apps); only the seeded tags are removed.
-        foreach ($devices[$id] ?? [] as $device) {
-            $pushee->subscribers->updateTags($device['id'], array_fill_keys(array_keys($user['tags']), null));
-        }
-
-        line("user      {$id}: email contact, alias and seeded tags removed");
+        // Devices and their tags stay: they belong to the apps (a signed-in demo app sets the same tags).
+        line("user      {$id}: email contact and alias removed");
     }
 }
 

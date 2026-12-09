@@ -48,7 +48,7 @@ php brewly.php cleanup
 
 | Command | What it does with the SDK |
 | --- | --- |
-| `seed` | Per user: `users->updateAliases` (alias `brewly_email`), `emailContacts->create` (upserts by address, tags as fields), and `subscribers->lookup` + `subscribers->updateTags` for the user's devices. Then `segments->create` and `templates->create` for the names that do not exist yet |
+| `seed` | Per user: `users->updateAliases` (alias `email`), `emailContacts->create` (upserts by address, tags as fields), and `subscribers->lookup` + `subscribers->updateTags` for the user's devices. Then `segments->create` and `templates->create` for the names that do not exist yet |
 | `send-user` | `notifications->create` to `external_ids`, the "Order ready" text filled with the user's favourite drink and city store, with an idempotency key |
 | `send-segment` | Looks the segment up by name and sends the campaign whose `segment` matches with `segment_id` |
 | `send-template` | `notifications->create` with the saved "Back in stock" `template_id`, overriding `title` and `data.url` with the product, to the 5 dummy users |
@@ -57,7 +57,7 @@ php brewly.php cleanup
 | `track` | `events->record` of an `order_placed` event (`order_id`, `total`, `items`, `value`) |
 | `identity-hash` | `Identity::hash` (no API call) |
 | `webhooks` | `Webhook::constructEvent` on `POST /webhook` (also `POST /`), logs each event to the console; `POST /identity-hash` with `{"external_id": "..."}` answers `{"hash": "..."}` for the mobile demos |
-| `cleanup` | Deletes the seeded templates, segments and email contacts, removes the alias and the seeded device tags. Devices stay: they belong to the apps |
+| `cleanup` | Deletes the seeded templates, segments and email contacts, removes the alias. Devices and their tags stay: they belong to the apps |
 
 Point a Pushee webhook endpoint at `https://<your tunnel>/webhook` (for example through
 `cloudflared` or `ngrok` to port 8787).

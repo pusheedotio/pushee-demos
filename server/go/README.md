@@ -1,6 +1,6 @@
 # Brewly server demo: Go
 
-A small CLI and webhook receiver that runs the Brewly coffee chain's pushes through [`github.com/pusheedotio/pushee-go`](https://github.com/pusheedotio/pushee-go) v1.1.0. Standard library only otherwise. It reads the dummy data from [`../../data/brewly.json`](../../data/brewly.json), so run it from `server/go`.
+A small CLI and webhook receiver that runs the Brewly coffee chain's pushes through [`github.com/pusheedotio/pushee-go`](https://github.com/pusheedotio/pushee-go) v1.2.0. Standard library only otherwise. It reads the dummy data from [`../../data/brewly.json`](../../data/brewly.json), so run it from `server/go`.
 
 ## Prerequisites
 
@@ -11,7 +11,7 @@ A small CLI and webhook receiver that runs the Brewly coffee chain's pushes thro
 
 ```bash
 cd server/go
-go build -o brewly .     # fetches pushee-go v1.1.0 from the Go proxy
+go build -o brewly .     # fetches pushee-go v1.2.0 from the Go proxy
 ```
 
 ## Configure
