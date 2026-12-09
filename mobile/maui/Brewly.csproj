@@ -15,7 +15,7 @@
     <ApplicationVersion>1</ApplicationVersion>
 
     <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
-    <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">21.0</SupportedOSPlatformVersion>
+    <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">23.0</SupportedOSPlatformVersion>
   </PropertyGroup>
 
   <!--
@@ -51,6 +51,14 @@
   -->
   <ItemGroup>
     <ProjectReference Include="..\..\.sdks\pushee-dotnet\src\Pushee.Maui\Pushee.Maui.csproj" />
+  </ItemGroup>
+
+  <!-- Pushee.Maui pulls Xamarin.Firebase.Messaging 125.1.3, which needs AndroidX
+       Lifecycle 2.11; MAUI 9 pins an older one. Reference the newer one directly. -->
+  <ItemGroup Condition="$(TargetFramework.Contains('-android'))">
+    <PackageReference Include="Xamarin.AndroidX.Lifecycle.LiveData.Core" Version="2.11.0.1" />
+    <!-- Fragment 1.9 contains the Kotlin extensions; the matching Ktx package avoids duplicate classes. -->
+    <PackageReference Include="Xamarin.AndroidX.Fragment.Ktx" Version="1.9.0" />
   </ItemGroup>
 
   <!-- Android push needs Firebase: drop your google-services.json here (gitignored). Without it the app runs, but gets no FCM token. -->

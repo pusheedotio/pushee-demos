@@ -113,7 +113,7 @@ jobs:
         with: { node-version: 22 }
       - run: |
           npm run check
-          xmllint --noout config.xml
+          python3 -c "import xml.dom.minidom as m; m.parse('config.xml')"
 
   android:
     runs-on: ubuntu-latest
@@ -162,7 +162,8 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - uses: subosito/flutter-action@v2
-        with: { channel: stable, cache: true }
+        # Pinned: newer releases deprecate package:flutter/material.dart.
+        with: { flutter-version: 3.47.7, channel: stable, cache: true }
       - run: |
           flutter pub get
           flutter analyze
@@ -183,25 +184,25 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
-        with: { dotnet-version: '9.0.x' }
+        with: { global-json-file: mobile/maui/global.json }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - run: ./scripts/fetch-sdks.sh
       - working-directory: mobile/maui
         run: |
           dotnet workload install maui-android
-          dotnet build -f net9.0-android
+          dotnet build -f net9.0-android -p:TargetFrameworks=net9.0-android
 
   maui-ios:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
-        with: { dotnet-version: '9.0.x' }
+        with: { global-json-file: mobile/maui/global.json }
       - run: ./scripts/fetch-sdks.sh
       - working-directory: mobile/maui
         # Simulator build: no signing needed. The runner's default Xcode may be
         # newer than the one the .NET 9 iOS workload was released against.
         run: |
           dotnet workload install maui-ios
-          dotnet build -f net9.0-ios -p:RuntimeIdentifier=iossimulator-arm64 -p:ValidateXcodeVersion=false
+          dotnet build -f net9.0-ios -p:TargetFrameworks=net9.0-ios -p:RuntimeIdentifier=iossimulator-arm64 -p:ValidateXcodeVersion=false -p:EnableCodeSigning=false
