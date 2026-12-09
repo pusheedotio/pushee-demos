@@ -30,7 +30,7 @@ Once the package is published, delete the `ProjectReference` in `Brewly.csproj` 
 |------|-------|
 | `PUSHEE_APP_KEY` | build property `PusheeAppKey`, or the `PUSHEE_APP_KEY` environment variable at build time. Default: `pk_demo_replace_me` |
 | Android Firebase | `Platforms/Android/google-services.json` (gitignored; included automatically when present) |
-| iOS push | `Platforms/iOS/Entitlements.plist` (`aps-environment`), bundle id `io.pushee.demo.brewly` (change `ApplicationId` to yours) |
+| iOS push | `Platforms/iOS/Entitlements.plist` (Debug, `aps-environment` development) and `Entitlements.Production.plist` (Release: ad-hoc, TestFlight, App Store, `production`), bundle id `io.pushee.demo.brewly` (change `ApplicationId` to yours) |
 
 The key is written into the assembly metadata (`Brewly.csproj`) and read by `AppConfig.cs`. With the placeholder the app starts and shows the Brewly UI; SDK calls fail and the **Status** tab shows why.
 
@@ -41,6 +41,8 @@ export PUSHEE_APP_KEY=pk_...
 dotnet build -t:Run -f net10.0-android
 dotnet build -t:Run -f net10.0-ios      # on a Mac, device or simulator
 ```
+
+The iOS workload of .NET 10.0.405 needs **Xcode 27.2** (iOS 27 SDK). On an older Xcode, build for iOS 26 instead: `-f net10.0-ios26.0 -p:TargetFrameworks=net10.0-ios26.0 -p:ValidateXcodeVersion=false`. For an ad-hoc build add `-c Release -p:CodesignKey="Apple Distribution: …" -p:CodesignProvision=<profile uuid>`; Release signs with `aps-environment` production, which a production APNs key needs.
 
 ## What maps to which SDK call
 

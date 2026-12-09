@@ -60,6 +60,8 @@
 
   <PropertyGroup Condition="$(TargetFramework.Contains('-ios'))">
     <CodesignEntitlements>Platforms\iOS\Entitlements.plist</CodesignEntitlements>
+    <!-- .NET signs with the file as is (unlike an Xcode export): Release builds need APNs production. -->
+    <CodesignEntitlements Condition="'$(Configuration)' == 'Release'">Platforms\iOS\Entitlements.Production.plist</CodesignEntitlements>
   </PropertyGroup>
 
 </Project>
