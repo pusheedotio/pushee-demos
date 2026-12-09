@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "Brewly",
+    "slug": "brewly-react-native-expo",
+    "version": "1.0.0",
+    "scheme": "brewly",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "bundleIdentifier": "io.pushee.demo.brewly",
+      "buildNumber": "1"
+    },
+    "android": {
+      "package": "io.pushee.demo.brewly"
+    },
+    "plugins": [
+      "expo-secure-store",
+      [
+        "@pushee/react-native-expo",
+        {
+          "androidChannelName": "Brewly orders and offers",
+          "androidNotificationColor": "#6F4E37"
+        }
+      ]
+    ],
+    "extra": {
+      "pusheeAppKey": "pk_demo_replace_me"
+    }
+  }
+}

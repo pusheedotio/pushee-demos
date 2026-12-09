@@ -1,0 +1,18 @@
+// Brewly build settings, shared by the app and both extensions.
+// Do not put your real key here: copy Local.xcconfig.example to Local.xcconfig (git-ignored) and edit that.
+
+// Pushee public app key (pk_...). With the placeholder the app runs, but the SDK is not started.
+PUSHEE_APP_KEY = pk_demo_replace_me
+
+// Must match the iOS app registered in the Pushee dashboard.
+BREWLY_BUNDLE_ID = com.example.brewly
+
+// Your Apple Team ID. Needed for a device build, App Groups and Keychain Sharing.
+DEVELOPMENT_TEAM =
+
+// Optional: endpoint that returns {"hash": "..."} for POST {"external_id": "..."} (the server demos'
+// `webhooks` command serves http://localhost:8787/identity-hash). `//` starts a comment in an xcconfig,
+// so write the URL as http:/$()/localhost:8787/identity-hash
+BREWLY_IDENTITY_HASH_URL =
+
+#include? "Local.xcconfig"

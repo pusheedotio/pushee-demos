@@ -1,0 +1,24 @@
+{
+  "name": "io.pushee.demo.brewly",
+  "displayName": "Brewly",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Brewly, the Pushee demo app for Cordova (cordova-plugin-pushee).",
+  "scripts": {
+    "check": "node --check www/js/app.js && node --check www/js/config.js && node --check www/js/brewly-data.js",
+    "android": "cordova run android",
+    "ios": "cordova run ios"
+  },
+  "dependencies": {
+    "cordova-plugin-pushee": "git+https://github.com/pusheedotio/pushee-cordova.git#v1.1.1"
+  },
+  "devDependencies": {
+    "cordova": "^12.0.0"
+  },
+  "cordova": {
+    "plugins": {
+      "cordova-plugin-pushee": {}
+    },
+    "platforms": []
+  }
+}

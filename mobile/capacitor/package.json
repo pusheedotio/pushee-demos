@@ -1,0 +1,25 @@
+{
+  "name": "brewly-capacitor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Brewly, the Pushee demo app for Capacitor (@pushee/capacitor).",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "ios": "npm run build && cap sync ios && cap open ios",
+    "android": "npm run build && cap sync android && cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.3.5",
+    "@capacitor/core": "^8.3.5",
+    "@capacitor/ios": "^8.3.5",
+    "@pushee/capacitor": "file:../../.sdks/pushee-capacitor"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.3.5",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.0"
+  }
+}

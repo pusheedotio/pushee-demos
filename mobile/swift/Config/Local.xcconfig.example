@@ -1,0 +1,5 @@
+// Copy to Local.xcconfig (git-ignored) and fill in.
+PUSHEE_APP_KEY = pk_your_app_key
+BREWLY_BUNDLE_ID = com.yourcompany.brewly
+DEVELOPMENT_TEAM = ABCDE12345
+// BREWLY_IDENTITY_HASH_URL = http:/$()/localhost:8787/identity-hash

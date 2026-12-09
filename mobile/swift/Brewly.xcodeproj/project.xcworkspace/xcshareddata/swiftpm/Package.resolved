@@ -1,0 +1,15 @@
+{
+  "originHash" : "dbe7881c8d8472c973ec7e5a2edc42861df5c034413ec97eb398daab2e37e583",
+  "pins" : [
+    {
+      "identity" : "pushee-swift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/pusheedotio/pushee-swift",
+      "state" : {
+        "revision" : "218ce683bcf113f459d646fc9f2a7980e660b31b",
+        "version" : "1.2.0"
+      }
+    }
+  ],
+  "version" : 3
+}

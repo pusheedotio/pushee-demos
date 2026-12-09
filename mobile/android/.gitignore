@@ -1,0 +1,10 @@
+.gradle/
+build/
+*/build/
+.kotlin/
+.idea/
+*.iml
+local.properties
+# Your Firebase project's config: never committed.
+app/google-services.json
+!gradle/wrapper/gradle-wrapper.jar

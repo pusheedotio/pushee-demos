@@ -1,0 +1,65 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net9.0-android;net9.0-ios</TargetFrameworks>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Brewly</RootNamespace>
+    <UseMaui>true</UseMaui>
+    <SingleProject>true</SingleProject>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <ApplicationTitle>Brewly</ApplicationTitle>
+    <ApplicationId>io.pushee.demo.brewly</ApplicationId>
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+
+    <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
+    <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">21.0</SupportedOSPlatformVersion>
+  </PropertyGroup>
+
+  <!--
+    Pushee app key. Never commit a real one. Pass it at build time:
+      dotnet build -t:Run -f net9.0-android -p:PusheeAppKey=pk_...
+    or export PUSHEE_APP_KEY=pk_... (MSBuild reads environment variables as properties).
+    It is baked into the assembly metadata and read by AppConfig.cs.
+  -->
+  <PropertyGroup>
+    <PusheeAppKey Condition="'$(PusheeAppKey)' == ''">$(PUSHEE_APP_KEY)</PusheeAppKey>
+    <PusheeAppKey Condition="'$(PusheeAppKey)' == ''">pk_demo_replace_me</PusheeAppKey>
+  </PropertyGroup>
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>PusheeAppKey</_Parameter1>
+      <_Parameter2>$(PusheeAppKey)</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+  <ItemGroup>
+    <MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#3B2A20" />
+    <MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#3B2A20" BaseSize="128,128" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
+  </ItemGroup>
+
+  <!--
+    Pushee.Maui is not on NuGet yet: reference the source checked out by scripts/fetch-sdks.sh.
+    Once it is published, delete this ItemGroup and run:
+      dotnet add package Pushee.Maui
+  -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\.sdks\pushee-dotnet\src\Pushee.Maui\Pushee.Maui.csproj" />
+  </ItemGroup>
+
+  <!-- Android push needs Firebase: drop your google-services.json here (gitignored). Without it the app runs, but gets no FCM token. -->
+  <ItemGroup Condition="$(TargetFramework.Contains('-android')) And Exists('Platforms\Android\google-services.json')">
+    <GoogleServicesJson Include="Platforms\Android\google-services.json" />
+  </ItemGroup>
+
+  <PropertyGroup Condition="$(TargetFramework.Contains('-ios'))">
+    <CodesignEntitlements>Platforms\iOS\Entitlements.plist</CodesignEntitlements>
+  </PropertyGroup>
+
+</Project>

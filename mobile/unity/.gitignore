@@ -1,0 +1,16 @@
+# Unity generates these
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+*.csproj
+*.sln
+# created by Assets/Editor/BrewlySceneSetup.cs
+/Assets/Scenes/
+/Assets/Scenes.meta
+# Firebase config is per developer
+google-services.json
+google-services.json.meta
