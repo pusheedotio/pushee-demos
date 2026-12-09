@@ -11,7 +11,8 @@ type User = (typeof data.users)[number];
 
 // ---------------------------------------------------------------------------------------------
 // Local state. The SDK keeps its own state natively; this mirrors what the SDK does not expose
-// (it has no getter for consent or permission), so the Status screen can show it.
+// (it has no getter for the permission), so the Status screen can show it. Consent comes from
+// Pushee.isConsentGiven() once init ran.
 // ---------------------------------------------------------------------------------------------
 
 const store = {
@@ -125,6 +126,7 @@ async function startPushee() {
     state.initError = `${e instanceof PusheeError ? e.code : (e as Error).name}: ${(e as Error).message}`;
     state.lastError = `init: ${state.initError}`;
   }
+  if (!state.initError) state.consent = Pushee.isConsentGiven();
   if (PUSHEE_APP_KEY === 'pk_demo_replace_me') {
     state.lastError = 'App key is the placeholder pk_demo_replace_me: set PUSHEE_APP_KEY in src/config.ts.';
   }
