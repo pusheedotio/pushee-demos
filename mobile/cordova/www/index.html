@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!-- connect-src must allow https://pushee.io: the SDK talks to Pushee with the WebView's fetch. -->
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'self' data: gap: https://ssl.gstatic.com; style-src 'self'; img-src 'self' data: https://images.unsplash.com; connect-src 'self' https://pushee.io; script-src 'self'" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>Brewly</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <span class="brand">Brewly</span>
+      <span id="who" class="who"></span>
+    </header>
+    <main id="view"><p class="muted">Starting…</p></main>
+    <nav class="tabs" id="tabs">
+      <a href="#/menu" data-tab="menu">Menu</a>
+      <a href="#/cart" data-tab="cart">Cart <span id="cart-badge" class="badge" hidden></span></a>
+      <a href="#/inbox" data-tab="inbox">Inbox <span id="inbox-badge" class="badge" hidden></span></a>
+      <a href="#/account" data-tab="account">Account</a>
+      <a href="#/debug" data-tab="debug">Status</a>
+    </nav>
+    <div id="toast" class="toast" hidden></div>
+    <script src="cordova.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/brewly-data.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

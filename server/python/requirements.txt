@@ -1,0 +1,1 @@
+pushee @ git+https://github.com/pusheedotio/pushee-python@v1.1.0

@@ -1,0 +1,207 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PUSHEE_IDENTITY_SECRET: ci_identity_secret
+
+jobs:
+  server-node:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: ./scripts/fetch-sdks.sh
+      - working-directory: server/node
+        run: |
+          npm ci
+          node --check brewly.js
+          node brewly.js identity-hash user_1001
+
+  server-python:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: server/python } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: |
+          pip install -r requirements.txt
+          python -m py_compile brewly.py
+          python brewly.py identity-hash user_1001
+
+  server-go:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: server/go } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version: stable, cache-dependency-path: server/go/go.sum }
+      - run: |
+          go vet ./...
+          go build ./...
+          go run . identity-hash user_1001
+
+  server-php:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: server/php } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.4', tools: composer }
+      - run: |
+          composer install --no-interaction --no-progress
+          for f in *.php; do php -l "$f"; done
+          php brewly.php identity-hash user_1001
+
+  server-laravel:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: server/laravel } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.4', tools: composer }
+      - run: |
+          composer install --no-interaction --no-progress
+          cp .env.example .env
+          php artisan key:generate
+          touch database/database.sqlite
+          php artisan migrate --seed --force
+          php artisan route:list
+          php artisan brewly:identity-hash user_1001
+          php artisan test
+
+  react-native-expo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: ./scripts/fetch-sdks.sh
+      - working-directory: mobile/react-native-expo
+        run: |
+          npm ci
+          npm run typecheck
+          npx expo prebuild --no-install
+
+  capacitor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: ./scripts/fetch-sdks.sh
+      - working-directory: mobile/capacitor
+        run: |
+          npm ci
+          npm run build
+
+  cordova:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: mobile/cordova } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          npm run check
+          xmllint --noout config.xml
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - run: ./scripts/fetch-sdks.sh
+      - working-directory: mobile/android
+        run: ./gradlew :app:assembleDebug --no-daemon
+
+  unity:
+    # Needs repo secrets UNITY_LICENSE (Personal: contents of the .ulf file),
+    # UNITY_EMAIL and UNITY_PASSWORD. Skipped until they exist.
+    runs-on: ubuntu-latest
+    env:
+      HAS_UNITY_SECRETS: ${{ secrets.UNITY_EMAIL != '' }}
+    steps:
+      - if: env.HAS_UNITY_SECRETS != 'true'
+        run: echo "::notice::Unity secrets not set, skipping the Unity build"
+      - if: env.HAS_UNITY_SECRETS == 'true'
+        uses: jlumbroso/free-disk-space@v2
+        with: { android: false }
+      - if: env.HAS_UNITY_SECRETS == 'true'
+        uses: actions/checkout@v4
+      - if: env.HAS_UNITY_SECRETS == 'true'
+        uses: actions/cache@v4
+        with:
+          path: mobile/unity/Library
+          key: unity-library-${{ hashFiles('mobile/unity/Packages/manifest.json', 'mobile/unity/ProjectSettings/ProjectVersion.txt') }}
+      - if: env.HAS_UNITY_SECRETS == 'true'
+        uses: game-ci/unity-builder@v6
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          projectPath: mobile/unity
+          targetPlatform: Android
+
+  flutter:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: mobile/flutter } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, cache: true }
+      - run: |
+          flutter pub get
+          flutter analyze
+          flutter build apk --debug
+
+  swift:
+    runs-on: macos-latest
+    defaults: { run: { working-directory: mobile/swift } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          xcodebuild build -project Brewly.xcodeproj -scheme Brewly \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO
+
+  maui-android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: '9.0.x' }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - run: ./scripts/fetch-sdks.sh
+      - working-directory: mobile/maui
+        run: |
+          dotnet workload install maui-android
+          dotnet build -f net9.0-android
+
+  maui-ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: '9.0.x' }
+      - run: ./scripts/fetch-sdks.sh
+      - working-directory: mobile/maui
+        # Simulator build: no signing needed. The runner's default Xcode may be
+        # newer than the one the .NET 9 iOS workload was released against.
+        run: |
+          dotnet workload install maui-ios
+          dotnet build -f net9.0-ios -p:RuntimeIdentifier=iossimulator-arm64 -p:ValidateXcodeVersion=false

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The widget id must match the Android application id / iOS bundle id in your Pushee project. -->
+<widget id="io.pushee.demo.brewly" version="1.0.0"
+        xmlns="http://www.w3.org/ns/widgets"
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:cdv="http://cordova.apache.org/ns/1.0">
+  <name>Brewly</name>
+  <description>Brewly, the Pushee demo app for Cordova.</description>
+  <author href="https://pushee.io">Pushee</author>
+  <content src="index.html" />
+
+  <access origin="https://pushee.io" />
+  <allow-intent href="http://*/*" />
+  <allow-intent href="https://*/*" />
+
+  <preference name="DisallowOverscroll" value="true" />
+
+  <platform name="android">
+    <preference name="AndroidXEnabled" value="true" />
+    <!-- Firebase config for FCM (download from the Firebase console; not committed). -->
+    <resource-file src="google-services.json" target="app/google-services.json" />
+    <!-- Keep the Pushee secure store out of Auto Backup (SDK README, step 3). -->
+    <resource-file src="res/xml/pushee_data_extraction_rules.xml" target="app/src/main/res/xml/pushee_data_extraction_rules.xml" />
+    <resource-file src="res/xml/pushee_backup_rules.xml" target="app/src/main/res/xml/pushee_backup_rules.xml" />
+    <edit-config file="app/src/main/AndroidManifest.xml" mode="merge" target="/manifest/application">
+      <application android:dataExtractionRules="@xml/pushee_data_extraction_rules" android:fullBackupContent="@xml/pushee_backup_rules" />
+    </edit-config>
+  </platform>
+
+  <platform name="ios">
+    <preference name="deployment-target" value="13.0" />
+  </platform>
+</widget>

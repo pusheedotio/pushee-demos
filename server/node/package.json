@@ -1,0 +1,19 @@
+{
+  "name": "brewly-server-node",
+  "private": true,
+  "description": "Brewly demo: Pushee from a Node.js backend",
+  "type": "module",
+  "bin": {
+    "brewly": "./brewly.js"
+  },
+  "scripts": {
+    "brewly": "node brewly.js",
+    "webhooks": "node brewly.js webhooks"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "dependencies": {
+    "@pushee/node": "file:../../.sdks/pushee-node"
+  }
+}

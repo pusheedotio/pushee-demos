@@ -1,0 +1,747 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		18B3CB1DCA50D6D32BDF1EB0 /* OrderActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25D70807C58A62D5361BD1CE /* OrderActivityAttributes.swift */; };
+		27341D01153553634A8645B5 /* BrewlyAppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6A43F4D4DD074EDBA5E8109 /* BrewlyAppDelegate.swift */; };
+		2FCBE8E51B98E9A57B4B322F /* PusheeLiveActivities in Frameworks */ = {isa = PBXBuildFile; productRef = 3D56EFE9FAA9FB7D589D7E45 /* PusheeLiveActivities */; };
+		496344D24F9D290F3255C0BE /* StatusView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A079A0218DAA97F3FDCE737 /* StatusView.swift */; };
+		55FF293D2C591FEF746BDAFF /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BD5AAB381FADC2D2801CC8C /* AppModel.swift */; };
+		57776B554A16C6517AA1EE87 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0C07C7CF091CF9A4F9271A0 /* OnboardingView.swift */; };
+		5AE9AA6E33C358CF2CCE19EA /* BrewlyWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 339FC9AEBAA94D1A7A8FB56C /* BrewlyWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		5B3EBC35C3A28112701F7A56 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2E1BF9E6E23E262B2E829E9 /* NotificationService.swift */; };
+		5E8338C01A1B6A78AB89BA93 /* brewly.json in Resources */ = {isa = PBXBuildFile; fileRef = 6B2DED2F226E1A1418ECD9E2 /* brewly.json */; };
+		5F64D41BDA561FAF5DD49002 /* PusheeNotificationService in Frameworks */ = {isa = PBXBuildFile; productRef = 80696C2E321BCB50BF6E3F41 /* PusheeNotificationService */; };
+		66CA36F390E78A8005B7FD4F /* PusheeLiveActivities in Frameworks */ = {isa = PBXBuildFile; productRef = 8E25528F1CCAFB1CEE4F3B82 /* PusheeLiveActivities */; };
+		69D11C0863FF56A59BA2E9CC /* OrderActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25D70807C58A62D5361BD1CE /* OrderActivityAttributes.swift */; };
+		70ACBFCB305E7C013AA01C28 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F2CEE0DF9E52A48B6C1823B7 /* SwiftUI.framework */; };
+		7E523D7B0016EC634E80DA69 /* MenuView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 968CCC8B5817269E77A56767 /* MenuView.swift */; };
+		9A64DF179B0E6138DDAD25F5 /* Catalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA1A6DB5B8641CC5EEE271D7 /* Catalog.swift */; };
+		9D8E66FFA81749BEAECA145C /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC87C4508ADDBE2AF2F51DBA /* RootView.swift */; };
+		A4B087390F2177C92D9BC74D /* AccountView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 873F5BB28C447648BE924B62 /* AccountView.swift */; };
+		AD4954569D1235D378349A96 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E608BA283E45E079EC52C2D /* AppConfig.swift */; };
+		B6CCCED4075E3ECB83C0F3A5 /* CartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A96B357E303CD15FD545065 /* CartView.swift */; };
+		C8B36D7196394531C02C1C4F /* InboxScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = A63CBD3D00D49E7C27188061 /* InboxScreen.swift */; };
+		D43AE320C8494A5D05DABC35 /* BrewlyNotificationService.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E72360A5B460C48C42F46793 /* BrewlyNotificationService.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		D715AE6D0170FFF6BE340B1B /* InAppMessagesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D4077C9E89956B92555D352 /* InAppMessagesView.swift */; };
+		DE3138A51E016164FD365DC2 /* BrewlyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0D1B1235C50D3F7CF5555FE /* BrewlyApp.swift */; };
+		E38C02456D7A686BEBA0CBDC /* BrewlyWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 988A259AB277B8BF982EF014 /* BrewlyWidgets.swift */; };
+		E4DC11A5B243AE5E7CAD9938 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C8ECA844612FC944A4AEFF08 /* WidgetKit.framework */; };
+		E8431D59ADFEEB7F036383B4 /* Pushee in Frameworks */ = {isa = PBXBuildFile; productRef = BB3775D9705315E4FE6AB2B0 /* Pushee */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		BA858764D07B7DAA41880398 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 533D37F119C0266A8D24E639 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CCDF967409BD98194D745ADD;
+			remoteInfo = BrewlyNotificationService;
+		};
+		E66FF18BAC2D550B60DDC818 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 533D37F119C0266A8D24E639 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 685BFE79E872703D4FC41A9D;
+			remoteInfo = BrewlyWidgets;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		03EE5E717A2242B063DA9090 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				D43AE320C8494A5D05DABC35 /* BrewlyNotificationService.appex in Embed Foundation Extensions */,
+				5AE9AA6E33C358CF2CCE19EA /* BrewlyWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		01EE23EF1FBBFE7CD0ADCE2E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		14FD9A9FFB4D5955EFF354F8 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		1A96B357E303CD15FD545065 /* CartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CartView.swift; sourceTree = "<group>"; };
+		25C4FF1D60061A403F5DDBD6 /* NotificationService.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = NotificationService.entitlements; sourceTree = "<group>"; };
+		25D70807C58A62D5361BD1CE /* OrderActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrderActivityAttributes.swift; sourceTree = "<group>"; };
+		339FC9AEBAA94D1A7A8FB56C /* BrewlyWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = BrewlyWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		6B2DED2F226E1A1418ECD9E2 /* brewly.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = brewly.json; sourceTree = "<group>"; };
+		716D3B94FF5B76D2883B4C98 /* Brewly.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Brewly.xcconfig; sourceTree = "<group>"; };
+		7A079A0218DAA97F3FDCE737 /* StatusView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusView.swift; sourceTree = "<group>"; };
+		7D4077C9E89956B92555D352 /* InAppMessagesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InAppMessagesView.swift; sourceTree = "<group>"; };
+		873F5BB28C447648BE924B62 /* AccountView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountView.swift; sourceTree = "<group>"; };
+		8E608BA283E45E079EC52C2D /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfig.swift; sourceTree = "<group>"; };
+		943FF4CED669E827B3B0EA5F /* Brewly.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Brewly.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		968CCC8B5817269E77A56767 /* MenuView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuView.swift; sourceTree = "<group>"; };
+		988A259AB277B8BF982EF014 /* BrewlyWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrewlyWidgets.swift; sourceTree = "<group>"; };
+		9BD5AAB381FADC2D2801CC8C /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		A0D1B1235C50D3F7CF5555FE /* BrewlyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrewlyApp.swift; sourceTree = "<group>"; };
+		A2E1BF9E6E23E262B2E829E9 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
+		A63CBD3D00D49E7C27188061 /* InboxScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InboxScreen.swift; sourceTree = "<group>"; };
+		B68C49951A25B185AAEDB32D /* Brewly.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Brewly.entitlements; sourceTree = "<group>"; };
+		C8ECA844612FC944A4AEFF08 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		DC87C4508ADDBE2AF2F51DBA /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		E6A43F4D4DD074EDBA5E8109 /* BrewlyAppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrewlyAppDelegate.swift; sourceTree = "<group>"; };
+		E72360A5B460C48C42F46793 /* BrewlyNotificationService.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = BrewlyNotificationService.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		EA1A6DB5B8641CC5EEE271D7 /* Catalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Catalog.swift; sourceTree = "<group>"; };
+		F0C07C7CF091CF9A4F9271A0 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		F2CEE0DF9E52A48B6C1823B7 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		F73E5A0A82BAEC56D401D9DC /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		FFB77861C48F0A3D51F46703 /* Local.xcconfig.example */ = {isa = PBXFileReference; path = Local.xcconfig.example; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		1B2D1C43C21D17A8427CAEAE /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				66CA36F390E78A8005B7FD4F /* PusheeLiveActivities in Frameworks */,
+				E4DC11A5B243AE5E7CAD9938 /* WidgetKit.framework in Frameworks */,
+				70ACBFCB305E7C013AA01C28 /* SwiftUI.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3C08D65EFC5A2D413ABAD8DF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E8431D59ADFEEB7F036383B4 /* Pushee in Frameworks */,
+				2FCBE8E51B98E9A57B4B322F /* PusheeLiveActivities in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6698F631993EF4CFA38D30F9 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5F64D41BDA561FAF5DD49002 /* PusheeNotificationService in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		3773FEDB14A42216DC8EF5FF = {
+			isa = PBXGroup;
+			children = (
+				F16ED429B3EAF393D8A10943 /* Brewly */,
+				611026A28B91937652BF7503 /* BrewlyNotificationService */,
+				3CAC937FE932CA155E3F947A /* BrewlyWidgets */,
+				CCEE8C4E71E4C1BA75C9B52A /* Config */,
+				E0959E0ECB5C49AD87CC66FB /* Shared */,
+				6E1DB40440DC22C865597000 /* Frameworks */,
+				7EC72ED0FCCA0091F1A2E260 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		3CAC937FE932CA155E3F947A /* BrewlyWidgets */ = {
+			isa = PBXGroup;
+			children = (
+				988A259AB277B8BF982EF014 /* BrewlyWidgets.swift */,
+				01EE23EF1FBBFE7CD0ADCE2E /* Info.plist */,
+			);
+			path = BrewlyWidgets;
+			sourceTree = "<group>";
+		};
+		611026A28B91937652BF7503 /* BrewlyNotificationService */ = {
+			isa = PBXGroup;
+			children = (
+				F73E5A0A82BAEC56D401D9DC /* Info.plist */,
+				25C4FF1D60061A403F5DDBD6 /* NotificationService.entitlements */,
+				A2E1BF9E6E23E262B2E829E9 /* NotificationService.swift */,
+			);
+			path = BrewlyNotificationService;
+			sourceTree = "<group>";
+		};
+		6E1DB40440DC22C865597000 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				F2CEE0DF9E52A48B6C1823B7 /* SwiftUI.framework */,
+				C8ECA844612FC944A4AEFF08 /* WidgetKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		7EC72ED0FCCA0091F1A2E260 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				943FF4CED669E827B3B0EA5F /* Brewly.app */,
+				E72360A5B460C48C42F46793 /* BrewlyNotificationService.appex */,
+				339FC9AEBAA94D1A7A8FB56C /* BrewlyWidgets.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C553847362518A8F2B5F96C7 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				6B2DED2F226E1A1418ECD9E2 /* brewly.json */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		CCEE8C4E71E4C1BA75C9B52A /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				716D3B94FF5B76D2883B4C98 /* Brewly.xcconfig */,
+				FFB77861C48F0A3D51F46703 /* Local.xcconfig.example */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		E0959E0ECB5C49AD87CC66FB /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				25D70807C58A62D5361BD1CE /* OrderActivityAttributes.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		EBF54AC028DF173D1F6E4FD7 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				873F5BB28C447648BE924B62 /* AccountView.swift */,
+				1A96B357E303CD15FD545065 /* CartView.swift */,
+				7D4077C9E89956B92555D352 /* InAppMessagesView.swift */,
+				A63CBD3D00D49E7C27188061 /* InboxScreen.swift */,
+				968CCC8B5817269E77A56767 /* MenuView.swift */,
+				F0C07C7CF091CF9A4F9271A0 /* OnboardingView.swift */,
+				DC87C4508ADDBE2AF2F51DBA /* RootView.swift */,
+				7A079A0218DAA97F3FDCE737 /* StatusView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		F16ED429B3EAF393D8A10943 /* Brewly */ = {
+			isa = PBXGroup;
+			children = (
+				C553847362518A8F2B5F96C7 /* Resources */,
+				EBF54AC028DF173D1F6E4FD7 /* Views */,
+				8E608BA283E45E079EC52C2D /* AppConfig.swift */,
+				9BD5AAB381FADC2D2801CC8C /* AppModel.swift */,
+				B68C49951A25B185AAEDB32D /* Brewly.entitlements */,
+				A0D1B1235C50D3F7CF5555FE /* BrewlyApp.swift */,
+				E6A43F4D4DD074EDBA5E8109 /* BrewlyAppDelegate.swift */,
+				EA1A6DB5B8641CC5EEE271D7 /* Catalog.swift */,
+				14FD9A9FFB4D5955EFF354F8 /* Info.plist */,
+			);
+			path = Brewly;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		2DB70615B9457154317763F8 /* Brewly */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6FFCCB9607EAD7C069C640C5 /* Build configuration list for PBXNativeTarget "Brewly" */;
+			buildPhases = (
+				FEE3C3260CB22CF10600680F /* Sources */,
+				A8FA1A8405BDC9C783A89D92 /* Resources */,
+				3C08D65EFC5A2D413ABAD8DF /* Frameworks */,
+				03EE5E717A2242B063DA9090 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				22180AD33669C1D0FFA055DB /* PBXTargetDependency */,
+				2B2D3FCAEF3759C8A05036F7 /* PBXTargetDependency */,
+			);
+			name = Brewly;
+			packageProductDependencies = (
+				BB3775D9705315E4FE6AB2B0 /* Pushee */,
+				3D56EFE9FAA9FB7D589D7E45 /* PusheeLiveActivities */,
+			);
+			productName = Brewly;
+			productReference = 943FF4CED669E827B3B0EA5F /* Brewly.app */;
+			productType = "com.apple.product-type.application";
+		};
+		685BFE79E872703D4FC41A9D /* BrewlyWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C219F87D9EF97CF7E1EBAFD6 /* Build configuration list for PBXNativeTarget "BrewlyWidgets" */;
+			buildPhases = (
+				37BE0C18DD8B32FDA2ABACA2 /* Sources */,
+				1B2D1C43C21D17A8427CAEAE /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = BrewlyWidgets;
+			packageProductDependencies = (
+				8E25528F1CCAFB1CEE4F3B82 /* PusheeLiveActivities */,
+			);
+			productName = BrewlyWidgets;
+			productReference = 339FC9AEBAA94D1A7A8FB56C /* BrewlyWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		CCDF967409BD98194D745ADD /* BrewlyNotificationService */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 79AA8BD45883FBE6D11604B5 /* Build configuration list for PBXNativeTarget "BrewlyNotificationService" */;
+			buildPhases = (
+				78703316A3B4DC88F9541EBA /* Sources */,
+				6698F631993EF4CFA38D30F9 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = BrewlyNotificationService;
+			packageProductDependencies = (
+				80696C2E321BCB50BF6E3F41 /* PusheeNotificationService */,
+			);
+			productName = BrewlyNotificationService;
+			productReference = E72360A5B460C48C42F46793 /* BrewlyNotificationService.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		533D37F119C0266A8D24E639 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					2DB70615B9457154317763F8 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					685BFE79E872703D4FC41A9D = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					CCDF967409BD98194D745ADD = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 6D4E5469A169F7DE2BA614CA /* Build configuration list for PBXProject "Brewly" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 3773FEDB14A42216DC8EF5FF;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				81563BCF5BC5CC3052396063 /* XCRemoteSwiftPackageReference "pushee-swift" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 7EC72ED0FCCA0091F1A2E260 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				2DB70615B9457154317763F8 /* Brewly */,
+				CCDF967409BD98194D745ADD /* BrewlyNotificationService */,
+				685BFE79E872703D4FC41A9D /* BrewlyWidgets */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A8FA1A8405BDC9C783A89D92 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5E8338C01A1B6A78AB89BA93 /* brewly.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		37BE0C18DD8B32FDA2ABACA2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E38C02456D7A686BEBA0CBDC /* BrewlyWidgets.swift in Sources */,
+				18B3CB1DCA50D6D32BDF1EB0 /* OrderActivityAttributes.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		78703316A3B4DC88F9541EBA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5B3EBC35C3A28112701F7A56 /* NotificationService.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FEE3C3260CB22CF10600680F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A4B087390F2177C92D9BC74D /* AccountView.swift in Sources */,
+				AD4954569D1235D378349A96 /* AppConfig.swift in Sources */,
+				55FF293D2C591FEF746BDAFF /* AppModel.swift in Sources */,
+				DE3138A51E016164FD365DC2 /* BrewlyApp.swift in Sources */,
+				27341D01153553634A8645B5 /* BrewlyAppDelegate.swift in Sources */,
+				B6CCCED4075E3ECB83C0F3A5 /* CartView.swift in Sources */,
+				9A64DF179B0E6138DDAD25F5 /* Catalog.swift in Sources */,
+				D715AE6D0170FFF6BE340B1B /* InAppMessagesView.swift in Sources */,
+				C8B36D7196394531C02C1C4F /* InboxScreen.swift in Sources */,
+				7E523D7B0016EC634E80DA69 /* MenuView.swift in Sources */,
+				57776B554A16C6517AA1EE87 /* OnboardingView.swift in Sources */,
+				69D11C0863FF56A59BA2E9CC /* OrderActivityAttributes.swift in Sources */,
+				9D8E66FFA81749BEAECA145C /* RootView.swift in Sources */,
+				496344D24F9D290F3255C0BE /* StatusView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		22180AD33669C1D0FFA055DB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CCDF967409BD98194D745ADD /* BrewlyNotificationService */;
+			targetProxy = BA858764D07B7DAA41880398 /* PBXContainerItemProxy */;
+		};
+		2B2D3FCAEF3759C8A05036F7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 685BFE79E872703D4FC41A9D /* BrewlyWidgets */;
+			targetProxy = E66FF18BAC2D550B60DDC818 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		3019CE3861211D4515AB0A76 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = BrewlyWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Brewly Widgets";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BREWLY_BUNDLE_ID).Widgets";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		485807E6B0396C7301169A3F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = BrewlyNotificationService/NotificationService.entitlements;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = BrewlyNotificationService/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = BrewlyNotificationService;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BREWLY_BUNDLE_ID).NotificationService";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		58E137FFC8E6364827F6E0A4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 716D3B94FF5B76D2883B4C98 /* Brewly.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		5C37A681F1F51DA0CC48D422 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = BrewlyNotificationService/NotificationService.entitlements;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = BrewlyNotificationService/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = BrewlyNotificationService;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BREWLY_BUNDLE_ID).NotificationService";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		754604140D0B3ED4974373C2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Brewly/Brewly.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Brewly/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Brewly;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BREWLY_BUNDLE_ID)";
+				PRODUCT_NAME = Brewly;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		9B4B955C5E6F656F696A8730 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = BrewlyWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Brewly Widgets";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BREWLY_BUNDLE_ID).Widgets";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		B799DB1D917AA61EE9B52147 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Brewly/Brewly.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Brewly/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Brewly;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BREWLY_BUNDLE_ID)";
+				PRODUCT_NAME = Brewly;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		F88710A08F699A937DBA9899 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 716D3B94FF5B76D2883B4C98 /* Brewly.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		6D4E5469A169F7DE2BA614CA /* Build configuration list for PBXProject "Brewly" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F88710A08F699A937DBA9899 /* Debug */,
+				58E137FFC8E6364827F6E0A4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		6FFCCB9607EAD7C069C640C5 /* Build configuration list for PBXNativeTarget "Brewly" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				754604140D0B3ED4974373C2 /* Debug */,
+				B799DB1D917AA61EE9B52147 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		79AA8BD45883FBE6D11604B5 /* Build configuration list for PBXNativeTarget "BrewlyNotificationService" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				485807E6B0396C7301169A3F /* Debug */,
+				5C37A681F1F51DA0CC48D422 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C219F87D9EF97CF7E1EBAFD6 /* Build configuration list for PBXNativeTarget "BrewlyWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3019CE3861211D4515AB0A76 /* Debug */,
+				9B4B955C5E6F656F696A8730 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		81563BCF5BC5CC3052396063 /* XCRemoteSwiftPackageReference "pushee-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/pusheedotio/pushee-swift";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.2.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		3D56EFE9FAA9FB7D589D7E45 /* PusheeLiveActivities */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 81563BCF5BC5CC3052396063 /* XCRemoteSwiftPackageReference "pushee-swift" */;
+			productName = PusheeLiveActivities;
+		};
+		80696C2E321BCB50BF6E3F41 /* PusheeNotificationService */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 81563BCF5BC5CC3052396063 /* XCRemoteSwiftPackageReference "pushee-swift" */;
+			productName = PusheeNotificationService;
+		};
+		8E25528F1CCAFB1CEE4F3B82 /* PusheeLiveActivities */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 81563BCF5BC5CC3052396063 /* XCRemoteSwiftPackageReference "pushee-swift" */;
+			productName = PusheeLiveActivities;
+		};
+		BB3775D9705315E4FE6AB2B0 /* Pushee */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 81563BCF5BC5CC3052396063 /* XCRemoteSwiftPackageReference "pushee-swift" */;
+			productName = Pushee;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 533D37F119C0266A8D24E639 /* Project object */;
+}

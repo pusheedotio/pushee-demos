@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+: keep the Pushee device secret (MAUI SecureStorage) out of backups and device transfers. -->
+<data-extraction-rules>
+	<cloud-backup>
+		<exclude domain="sharedpref" path="io.pushee.demo.brewly.xamarinessentials.xml" />
+	</cloud-backup>
+	<device-transfer>
+		<exclude domain="sharedpref" path="io.pushee.demo.brewly.xamarinessentials.xml" />
+	</device-transfer>
+</data-extraction-rules>

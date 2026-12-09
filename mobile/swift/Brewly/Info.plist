@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PusheeAppKey</key>
+	<string>$(PUSHEE_APP_KEY)</string>
+	<key>BrewlyTeamID</key>
+	<string>$(DEVELOPMENT_TEAM)</string>
+	<key>BrewlyAppGroup</key>
+	<string>group.$(BREWLY_BUNDLE_ID).pushee</string>
+	<key>BrewlyKeychainGroup</key>
+	<string>$(AppIdentifierPrefix)$(BREWLY_BUNDLE_ID).shared</string>
+	<key>BrewlyIdentityHashURL</key>
+	<string>$(BREWLY_IDENTITY_HASH_URL)</string>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>brewly</string>
+			</array>
+		</dict>
+	</array>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+</dict>
+</plist>

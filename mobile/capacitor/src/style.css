@@ -1,0 +1,102 @@
+:root {
+  --bg: #faf6f1;
+  --card: #ffffff;
+  --ink: #2b1d14;
+  --muted: #7a6a5e;
+  --line: #eadfd4;
+  --accent: #8a4b23;
+  --accent-ink: #ffffff;
+  --ok: #2f7a43;
+  --bad: #b3261e;
+  font: 16px/1.45 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1b1410;
+    --card: #261c16;
+    --ink: #f3e9df;
+    --muted: #b3a294;
+    --line: #3a2c22;
+    --accent: #d08a55;
+    --accent-ink: #1b1410;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: var(--bg); }
+.topbar {
+  position: sticky; top: 0; z-index: 2;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: calc(env(safe-area-inset-top) + 12px) 16px 12px;
+  background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.brand { font-weight: 800; font-size: 20px; letter-spacing: -0.02em; color: var(--accent); }
+.who { font-size: 13px; color: var(--muted); }
+main { padding: 16px 16px calc(env(safe-area-inset-bottom) + 84px); max-width: 640px; margin: 0 auto; }
+h1 { font-size: 24px; margin: 4px 0 12px; letter-spacing: -0.02em; }
+h2 { font-size: 17px; margin: 24px 0 8px; }
+p { margin: 0 0 12px; }
+.muted { color: var(--muted); font-size: 14px; }
+.tabs {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 2;
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--card); border-top: 1px solid var(--line);
+}
+.tabs a {
+  padding: 12px 0; text-align: center; font-size: 13px; font-weight: 600;
+  color: var(--muted); text-decoration: none;
+}
+.tabs a.active { color: var(--accent); }
+.badge {
+  display: inline-block; min-width: 18px; padding: 0 5px; border-radius: 9px;
+  background: var(--accent); color: var(--accent-ink); font-size: 11px; line-height: 18px;
+}
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: 12px; color: inherit; text-decoration: none; display: block;
+}
+.product img, .hero {
+  width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px;
+  background: var(--line); display: block;
+}
+.product .name { font-weight: 600; margin-top: 8px; font-size: 15px; }
+.price { color: var(--accent); font-weight: 700; }
+button, select {
+  font: inherit; border-radius: 12px; padding: 12px 16px;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink);
+}
+button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+button.block, select.block { display: block; width: 100%; margin: 8px 0; }
+button:disabled { opacity: 0.5; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.row:last-child { border-bottom: 0; }
+.users { display: grid; gap: 8px; }
+.user { display: flex; gap: 12px; align-items: center; cursor: pointer; }
+.user.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.avatar {
+  width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--accent); color: var(--accent-ink); font-weight: 700; flex: none;
+}
+.toggle { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; }
+.toggle input { width: 22px; height: 22px; accent-color: var(--accent); }
+dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 12px; font-size: 14px; }
+dt { color: var(--muted); }
+dd { margin: 0; overflow-wrap: anywhere; }
+pre {
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  padding: 10px; font-size: 12px; overflow: auto; max-height: 240px; white-space: pre-wrap;
+}
+.ok { color: var(--ok); }
+.bad { color: var(--bad); }
+.toast {
+  position: fixed; left: 16px; right: 16px; bottom: calc(env(safe-area-inset-bottom) + 72px); z-index: 3;
+  max-width: 600px; margin: 0 auto; padding: 12px 14px; border-radius: 12px;
+  background: var(--ink); color: var(--bg); font-size: 14px;
+}
+.onboarding { text-align: center; padding-top: 24px; }
+.onboarding .cup { font-size: 64px; }
+.onboarding .card { text-align: left; margin: 16px 0; }
+.inbox-host { min-height: 300px; }
