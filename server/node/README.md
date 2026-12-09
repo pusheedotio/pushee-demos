@@ -6,13 +6,12 @@ A small CLI and webhook receiver that runs the Brewly coffee chain's pushes thro
 
 - Node.js 20.12 or newer (for `process.loadEnvFile`)
 - A Pushee project with a REST key (`sk_...`), a webhook endpoint and an identity secret
-- The SDK in `.sdks/`: `@pushee/node` is not on npm yet, so run `scripts/fetch-sdks.sh` at the repo root first
 
 ## Install
 
 ```bash
 cd server/node
-npm install          # installs @pushee/node from ../../.sdks/pushee-node
+npm install          # installs @pushee/node from npm
 ```
 
 ## Configure
