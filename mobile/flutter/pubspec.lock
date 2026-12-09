@@ -159,10 +159,10 @@ packages:
     dependency: "direct main"
     description:
       name: pushee
-      sha256: "184397a499da930df771a1749b3ca3febb81bf2d7d532a1b9f13010f63117eb2"
+      sha256: d0c079669f5343b23e5850f8f66968c0f65055f8737215bdf59a50146816a5ee
       url: "https://pub.dev"
     source: hosted
-    version: "1.1.0"
+    version: "1.2.0"
   sky_engine:
     dependency: transitive
     description: flutter

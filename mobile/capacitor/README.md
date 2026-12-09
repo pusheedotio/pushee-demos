@@ -45,6 +45,19 @@ npx cap add ios        # generates ios/ (not committed)
 npx cap sync
 ```
 
+The plugin's Android library depends on `io.pushee:pushee-android`, which is not on Maven Central
+yet. After `npx cap add android`, append this to the generated `android/settings.gradle` so Gradle
+builds it from the clone `scripts/fetch-sdks.sh` made:
+
+```groovy
+includeBuild('../../../.sdks/pushee-android') {
+    dependencySubstitution {
+        substitute module('io.pushee:pushee-android') using project(':pushee')
+        substitute module('io.pushee:pushee-core') using project(':pushee-core')
+    }
+}
+```
+
 ## Configure
 
 1. **App key.** Put your public app key into [`src/config.ts`](src/config.ts) (`PUSHEE_APP_KEY`,

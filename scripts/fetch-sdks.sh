@@ -17,7 +17,7 @@ clone() { # name tag
 }
 
 clone react-native v1.2.0
-clone capacitor v1.3.0
+clone capacitor v1.4.0
 clone android v1.2.0
 clone dotnet v2.0.0
 
