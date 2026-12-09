@@ -8,7 +8,7 @@ The Brewly coffee app (see [`SPEC.md`](../../SPEC.md)) on [`Pushee.Maui`](https:
 
 - .NET 10 SDK (pinned in `global.json`) with the MAUI workload: `dotnet workload install maui`
 - Android: Android SDK / emulator with Google Play services, and a Firebase project (`google-services.json`)
-- iOS: a Mac with Xcode, an Apple developer account and an App ID with Push Notifications (simulators get no APNs token)
+- iOS: a Mac with **Xcode 27.2** (the iOS 27 SDK the .NET 10.0.405 iOS workload builds against), an Apple developer account and an App ID with Push Notifications (simulators get no APNs token)
 - A Pushee project with its public app key (`pk_...`), plus the FCM service account / APNs key uploaded in the dashboard
 
 ## Install
@@ -42,7 +42,7 @@ dotnet build -t:Run -f net10.0-android
 dotnet build -t:Run -f net10.0-ios      # on a Mac, device or simulator
 ```
 
-The iOS workload of .NET 10.0.405 needs **Xcode 27.2** (iOS 27 SDK). On an older Xcode, build for iOS 26 instead: `-f net10.0-ios26.0 -p:TargetFrameworks=net10.0-ios26.0 -p:ValidateXcodeVersion=false`. For an ad-hoc build add `-c Release -p:CodesignKey="Apple Distribution: …" -p:CodesignProvision=<profile uuid>`; Release signs with `aps-environment` production, which a production APNs key needs.
+Select Xcode 27.2 first (`sudo xcode-select -s /Applications/Xcode_27.2.app` or `DEVELOPER_DIR=...`): older versions stop the iOS build with "requires Xcode 27.2". For an ad-hoc build add `-c Release -p:CodesignKey="Apple Distribution: …" -p:CodesignProvision=<profile uuid>`; Release signs with `aps-environment` production, which a production APNs key needs.
 
 ## What maps to which SDK call
 
