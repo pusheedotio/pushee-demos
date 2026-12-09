@@ -1,0 +1,17 @@
+.sdks/
+.DS_Store
+.env
+node_modules/
+vendor/
+build/
+dist/
+.gradle/
+local.properties
+.dart_tool/
+__pycache__/
+.venv/
+bin/
+obj/
+DerivedData/
+.build/
+Pods/
