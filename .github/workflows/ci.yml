@@ -205,4 +205,4 @@ jobs:
         # newer than the one the .NET 9 iOS workload was released against.
         run: |
           dotnet workload install maui-ios
-          dotnet build -f net9.0-ios -p:TargetFrameworks=net9.0-ios -p:RuntimeIdentifier=iossimulator-arm64 -p:ValidateXcodeVersion=false
+          dotnet build -f net9.0-ios -p:TargetFrameworks=net9.0-ios -p:RuntimeIdentifier=iossimulator-arm64 -p:ValidateXcodeVersion=false -p:EnableCodeSigning=false
