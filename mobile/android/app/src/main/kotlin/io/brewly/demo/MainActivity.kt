@@ -49,7 +49,18 @@ class MainActivity : Activity() {
             orientation = LinearLayout.VERTICAL
             addView(content, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
             addView(tabs)
+            // Android 15 draws apps edge to edge: keep the screens clear of the status and navigation bars.
+            setOnApplyWindowInsetsListener { view, insets ->
+                @Suppress("DEPRECATION")
+                view.setPadding(insets.systemWindowInsetLeft, insets.systemWindowInsetTop, insets.systemWindowInsetRight, insets.systemWindowInsetBottom)
+                insets
+            }
         })
+
+        // The SDK keeps the signed-in external_id across restarts; the demo remembers which member that was.
+        if (Brewly.user == null) {
+            Brewly.user = Brewly.users.firstOrNull { it.externalId == prefs.getString("user", null) }
+        }
 
         // Unread badge on the Inbox tab, kept current by the SDK while the listener is attached.
         unreadSubscription = Pushee.inbox.addUnreadCountListener { count ->
@@ -194,6 +205,7 @@ class MainActivity : Activity() {
                 Pushee.logout(removeTags = listOf("loyalty_tier", "favorite_drink", "city", "store", "orders_count")).report("logout")
                 Brewly.user = null
                 Brewly.store = null
+                prefs.edit().remove("user").apply()
                 showAccount()
             }
         }
@@ -211,6 +223,7 @@ class MainActivity : Activity() {
 
     private fun signIn(u: User) {
         Brewly.user = u
+        prefs.edit().putString("user", u.externalId).apply()
         Brewly.ordersCount = u.tags["orders_count"]?.toIntOrNull() ?: 0
         // Projects with identity verification also pass identityHash (computed on your server).
         Pushee.login(u.externalId).report("login")

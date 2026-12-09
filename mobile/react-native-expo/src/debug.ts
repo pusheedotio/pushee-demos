@@ -7,12 +7,14 @@ export type PermissionState = 'unknown' | 'granted' | 'denied';
 
 export interface DebugState {
   permission: PermissionState;
+  /** Pushee.init() finished: the SDK's stored state (consent, ...) can be read now. */
+  ready: boolean;
   lastError: string | null;
   lastNotification: PusheeNotification | null;
   log: string[];
 }
 
-let state: DebugState = { permission: 'unknown', lastError: null, lastNotification: null, log: [] };
+let state: DebugState = { permission: 'unknown', ready: false, lastError: null, lastNotification: null, log: [] };
 const listeners = new Set<() => void>();
 
 export function update(patch: Partial<DebugState>) {

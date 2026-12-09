@@ -1,7 +1,7 @@
 # Brewly for Cordova
 
 The Brewly coffee-chain demo (see [`SPEC.md`](../../SPEC.md)) built with
-[`cordova-plugin-pushee`](https://github.com/pusheedotio/pushee-cordova) 1.1.1, installed from its
+[`cordova-plugin-pushee`](https://github.com/pusheedotio/pushee-cordova) 1.2.0, installed from its
 git tag. Plain HTML, CSS and JavaScript, no build step, no UI framework.
 
 | Screen | Pushee calls |
@@ -11,15 +11,15 @@ git tag. Plain HTML, CSS and JavaScript, no build step, no UI framework.
 | Cart | `trackEvent('order_placed', { order_id, total, items }, total)`, `setTags({ orders_count })` |
 | Account | `login(external_id, { identityHash })`, `setTags({ loyalty_tier, favorite_drink, city })`, store picker: `trackEvent('store_selected', { store_id })` + `setTags({ store })`, `logout({ removeTags })` |
 | Inbox | see below |
+| In-app messages | rendered by the SDK in the WebView; `inAppMessages.setDeepLinkHandler()` routes their deep links |
 | Status | `getSubscriberId()`, `isConsentGiven()`, permission, last SDK error, last notification payload, `flush()` |
 | Deep links | `addNotificationOpenedListener()` routes `notification.launchUrl` (`brewly://products/<id>`, `brewly://orders/latest`) |
 
-### What the Cordova SDK does not have (v1.1.1)
+### What the Cordova SDK does not have (v1.2.0)
 
 - **Message Center (inbox):** no inbox API. The Inbox tab lists the pushes this device received
   (foreground) or opened, stored locally, with read, delete and mark all read. It is not synced with
   Pushee's server-side inbox.
-- **In-app messages:** no in-app API; the Status screen says so.
 - **Push token / permission getters:** none. The Status screen shows the result of the last
   `requestPermission()` and treats a subscriber id as "token reached Pushee".
 - **Live Activities:** reject with `unsupported_platform` (not used).
@@ -29,7 +29,7 @@ The SDK runs in consent mode (`consentRequired: true`): nothing is sent until th
 ## Prerequisites
 
 - Node.js 20+ and npm (the Cordova CLI 12+ comes as a dev dependency, run it with `npx cordova`)
-- Android: Android Studio with the Android SDK, JDK 17, Gradle (cordova-android 12+)
+- Android: Android Studio with the Android SDK, JDK 17, and a `gradle` on your PATH (cordova-android builds with it; e.g. `brew install gradle`)
 - iOS: macOS with Xcode and CocoaPods (cordova-ios 7+), a real iPhone for pushes
 - A Pushee project **without websites** (the WebView sends an `Origin` header that projects with
   Web Push sites refuse) with an Android app and/or iOS app whose id is `io.pushee.demo.brewly`
@@ -39,13 +39,13 @@ The SDK runs in consent mode (`consentRequired: true`): nothing is sent until th
 
 ```bash
 cd mobile/cordova
-npm install                     # Cordova CLI + cordova-plugin-pushee from git (#v1.1.1)
+npm install                     # Cordova CLI + cordova-plugin-pushee from git (#v1.2.0)
 npx cordova platform add android   # generates platforms/ and plugins/ (not committed)
 npx cordova platform add ios
 ```
 
 `cordova platform add` installs the plugin listed under `cordova.plugins` in `package.json`. To add it
-by hand: `npx cordova plugin add https://github.com/pusheedotio/pushee-cordova#v1.1.1`.
+by hand: `npx cordova plugin add https://github.com/pusheedotio/pushee-cordova#v1.2.0`.
 
 ## Configure
 

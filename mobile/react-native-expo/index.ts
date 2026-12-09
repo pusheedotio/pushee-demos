@@ -23,6 +23,7 @@ Pushee.init({
   identityHashProvider: async () => null,
 })
   .then(() => log('init: ok'))
-  .catch((e: Error) => update({ lastError: `init: ${e.message}` }));
+  .catch((e: Error) => update({ lastError: `init: ${e.message}` }))
+  .finally(() => update({ ready: true }));
 
 registerRootComponent(App);

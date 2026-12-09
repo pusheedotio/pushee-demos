@@ -1,7 +1,7 @@
 # Brewly — Pushee Flutter demo
 
 The Brewly coffee shop app (see [`../../SPEC.md`](../../SPEC.md)) built on the
-[`pushee`](https://pub.dev/packages/pushee) Flutter SDK (`^1.1.0`, from pub.dev).
+[`pushee`](https://pub.dev/packages/pushee) Flutter SDK (`^1.2.0`, from pub.dev).
 No other packages: the app uses only Flutter, `dart:io` and the SDK.
 
 | Tab / screen | SDK calls |

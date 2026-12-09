@@ -152,6 +152,9 @@
         consentRequired: true,
         openLaunchUrl: false,
         logLevel: 'debug',
+      }).then(function () {
+        // In-app messages (1.2.0) render in the WebView by themselves; their deep links open Brewly screens.
+        Pushee.inAppMessages.setDeepLinkHandler(openDeepLink);
       });
     });
   }
@@ -468,8 +471,8 @@
         '<button class="block" id="allow">Ask for notification permission</button>' +
         '<button class="block" id="flush">Flush queued SDK work</button>' +
         '<h2>In-app messages</h2>' +
-        '<p class="muted">cordova-plugin-pushee 1.1.1 does not show in-app messages (no in-app API). ' +
-        'Use the Capacitor, React Native or native demos to try them.</p>' +
+        '<p class="muted">Shown by the SDK at session start when one matches this device ' +
+        '(create one in the dashboard); its buttons open Brewly deep links.</p>' +
         '<h2>Last notification payload</h2><pre id="payload"></pre>' +
         '<button class="block" id="onboarding">Show onboarding again</button>';
       $('#payload').textContent = state.lastPayload ? JSON.stringify(state.lastPayload, null, 2) : 'none yet';

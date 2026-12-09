@@ -94,6 +94,9 @@ class BrewlyApp extends StatelessWidget {
       onGenerateInitialRoutes: (_) => [
         MaterialPageRoute<void>(builder: (_) => const HomeScreen()),
       ],
+      // Flutter 3.47 asserts that a navigatorKey + builder app can build some route: any other route
+      // name falls back to the home screen (deep links are pushed by the app itself).
+      onGenerateRoute: (_) => MaterialPageRoute<void>(builder: (_) => const HomeScreen()),
     );
   }
 }

@@ -10,7 +10,7 @@
     "ios": "cordova run ios"
   },
   "dependencies": {
-    "cordova-plugin-pushee": "git+https://github.com/pusheedotio/pushee-cordova.git#v1.1.1"
+    "cordova-plugin-pushee": "git+https://github.com/pusheedotio/pushee-cordova.git#v1.2.0"
   },
   "devDependencies": {
     "cordova": "^12.0.0"

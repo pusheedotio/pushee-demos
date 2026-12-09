@@ -1,5 +1,5 @@
 import { Pushee } from '@pushee/react-native-expo';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ScrollView, Switch, Text, View } from 'react-native';
 
 import { app } from '../data';
@@ -7,8 +7,12 @@ import { run, update, useDebug } from '../debug';
 import { Button, Card, colors, styles } from '../ui';
 
 export function Onboarding({ onDone }: { onDone: () => void }) {
-  const { permission } = useDebug();
+  const { permission, ready } = useDebug();
   const [consent, setConsent] = useState(Pushee.isConsentGiven());
+  // Before init() has loaded the stored consent the getter says false: read it again once ready.
+  useEffect(() => {
+    if (ready) setConsent(Pushee.isConsentGiven());
+  }, [ready]);
 
   const toggleConsent = async (given: boolean) => {
     setConsent(given);
