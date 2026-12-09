@@ -20,7 +20,7 @@ clone node v1.1.0
 clone react-native v1.2.0
 clone capacitor v1.3.0
 clone android v1.2.0
-clone dotnet v1.1.0
+clone dotnet v2.0.0
 
 for p in node react-native capacitor; do
   (cd ".sdks/pushee-$p" && npm ci --silent && npm run build --silent)
